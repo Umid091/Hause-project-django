@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uylar Ro'yxati | Bosh Sahifa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #f0f4f8;
+            color: #1a202c;
+            padding-bottom: 50px;
+        }
+
+        /* Yuqori qism (Header) */
+        header {
+            background: linear-gradient(135deg, #0061ff 0%, #6033ff 100%);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 10px 30px rgba(96, 51, 255, 0.2);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Qo'shish tugmasi */
+        .add-btn-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: -30px;
+            margin-bottom: 40px;
+        }
+
+        .btn-add {
+            background: #ffffff;
+            color: #6033ff;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            background: #6033ff;
+            color: white;
+        }
+
+        /* Kartalar to'plami */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .house-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .house-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, #0061ff, #6033ff);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .house-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .house-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: #f0edff;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6033ff;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .house-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #2d3748;
+        }
+
+        .house-info {
+            display: flex;
+            gap: 15px;
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .house-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .view-link {
+            text-decoration: none;
+            color: #6033ff;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            margin-top: auto;
+        }
+
+        .view-link i {
+            transition: 0.3s;
+        }
+
+        .view-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Bo'sh holat uchun */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 100px 20px;
+            background: white;
+            border-radius: 30px;
+            color: #a0aec0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏠 Uylar Ro'yxati</h1>
+    <p>O'zingizga mos va qulay uylarni bir zumda toping</p>
+</header>
+
+<div class="add-btn-wrapper">
+    <a href="{% url 'hause:create' %}" class="btn-add">
+        <i class="fas fa-plus-circle"></i> Yangi uy qo'shish
+    </a>
+</div>
+
+<div class="container">
+    {% for i in data %}
+    <div class="house-card">
+        <div>
+            <div class="card-icon">
+                <i class="fas fa-building"></i>
+            </div>
+            <h3>{{ i.title }}</h3>
+            <div class="house-info">
+                <span><i class="fas fa-door-open"></i> {{ i.rooms }} xona</span>
+                <span><i class="fas fa-tag"></i> ${{ i.price }}</span>
+            </div>
+        </div>
+
+        <a href="{% url 'hause:detail' i.id %}" class="view-link">
+            Batafsil ko'rish <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <i class="fas fa-folder-open fa-3x"></i>
+        <p style="margin-top: 20px;">Hozircha hech qanday e'lon mavjud emas.</p>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

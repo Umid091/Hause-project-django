@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahrirlash: {{ house.title }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --accent: #fbc531; /* Yorqin sariq */
+            --dark: #2f3640;
+            --gradient: linear-gradient(135deg, #fbc531 0%, #f1c40f 100%);
+            --shadow: 0 15px 35px rgba(251, 197, 49, 0.2);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #2f3640 0%, #192a56 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .update-wrapper {
+            background: rgba(255, 255, 255, 0.98);
+            width: 100%;
+            max-width: 600px;
+            padding: 50px;
+            border-radius: 35px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            position: relative;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .icon-badge {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--dark);
+            font-size: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-header h2 {
+            margin: 0;
+            color: var(--dark);
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 42px;
+            color: #bdc3c7;
+            transition: 0.3s;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 2px solid #f1f2f6;
+            border-radius: 15px;
+            box-sizing: border-box;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: #f1f2f6;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: white;
+            box-shadow: 0 5px 15px rgba(251, 197, 49, 0.1);
+        }
+
+        input:focus + i, textarea:focus + i {
+            color: var(--accent);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn-save {
+            width: 100%;
+            background: var(--gradient);
+            color: var(--dark);
+            border: none;
+            padding: 16px;
+            border-radius: 18px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(251, 197, 49, 0.3);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #bdc3c7;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--dark);
+        }
+
+        /* Textarea uchun maxsus ikonka joylashuvi */
+        textarea { padding-top: 15px; }
+
+        @media (max-width: 500px) {
+            .row { grid-template-columns: 1fr; }
+            .update-wrapper { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="update-wrapper">
+    <div class="form-header">
+        <div class="icon-badge">
+            <i class="fas fa-edit"></i>
+        </div>
+        <h2>Tahrirlash</h2>
+        <p style="color: #95a5a6;">ID: #{{ house.id }} ma'lumotlarini yangilang</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="input-group">
+            <label>E'lon sarlavhasi</label>
+            <i class="fas fa-heading"></i>
+            <input type="text" name="title" value="{{ house.title }}" placeholder="Masalan: Shimoliy hovli" required>
+        </div>
+
+        <div class="input-group">
+            <label>Manzil</label>
+            <i class="fas fa-map-marker-alt"></i>
+            <input type="text" name="address" value="{{ house.address }}" placeholder="Shahar, Ko'cha, Uy raqami" required>
+        </div>
+
+        <div class="row">
+            <div class="input-group">
+                <label>Narxi ($)</label>
+                <i class="fas fa-dollar-sign"></i>
+                <input type="number" name="price" value="{{ house.price }}" step="0.01" required>
+            </div>
+            <div class="input-group">
+                <label>Xonalar</label>
+                <i class="fas fa-door-open"></i>
+                <input type="number" name="rooms" value="{{ house.rooms }}" required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Batafsil tavsif</label>
+            <i class="fas fa-comment-alt" style="top: 42px;"></i>
+            <textarea name="description" rows="4" placeholder="Uy haqida batafsil...">{{ house.description }}</textarea>
+        </div>
+
+        <button type="submit" class="btn-save">
+            <i class="fas fa-check-circle"></i> Yangilashni saqlash
+        </button>
+    </form>
+
+    <a href="{% url 'hause:detail' house.id %}" class="back-link">
+        <i class="fas fa-arrow-left"></i> O'zgarishsiz qaytish
+    </a>
+</div>
+
+</body>
+</html>
